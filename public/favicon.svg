@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <linearGradient id="cyanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00E5FF" />
+      <stop offset="100%" stop-color="#0284C7" />
+    </linearGradient>
+    <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8B5CF6" />
+      <stop offset="100%" stop-color="#6366F1" />
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+  
+  <!-- Background Shape -->
+  <rect width="100" height="100" rx="22" fill="#0B0F17" />
+  <rect x="2" y="2" width="96" height="96" rx="20" stroke="#1E293B" stroke-width="2" />
+  
+  <!-- Neural / Architecture Links -->
+  <path d="M 24 24 L 50 50 M 76 24 L 50 50 M 24 76 L 50 50 M 76 76 L 50 50" stroke="#00E5FF" stroke-opacity="0.6" stroke-width="4" stroke-linecap="round" />
+  <path d="M 24 50 L 50 50 L 76 50 M 50 24 L 50 76" stroke="#38BDF8" stroke-opacity="0.3" stroke-width="2" stroke-dasharray="3 3" />
+  
+  <!-- Outer Neural Nodes -->
+  <circle cx="24" cy="24" r="8" fill="#0E1422" stroke="#00E5FF" stroke-width="3" filter="url(#glow)" />
+  <circle cx="76" cy="24" r="8" fill="#0E1422" stroke="#38BDF8" stroke-width="3" />
+  <circle cx="24" cy="76" r="8" fill="#0E1422" stroke="#818CF8" stroke-width="3" />
+  <circle cx="76" cy="76" r="8" fill="#0E1422" stroke="#00E5FF" stroke-width="3" filter="url(#glow)" />
+  
+  <!-- Central X Node Core -->
+  <circle cx="50" cy="50" r="14" fill="url(#cyanGrad)" filter="url(#glow)" />
+  
+  <!-- "X" glyph core -->
+  <path d="M 44 44 L 56 56 M 56 44 L 44 56" stroke="#0B0F17" stroke-width="3.5" stroke-linecap="round" />
+</svg>

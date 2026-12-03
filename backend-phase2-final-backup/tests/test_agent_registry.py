@@ -1,0 +1,40 @@
+import pytest
+from app.agents.registry import AgentRegistry, UnknownAgentException, agent_registry
+from app.agents.ada import AdaAgent
+from app.agents.iris import IrisAgent
+
+
+def test_agent_registry_initialization():
+    """Verify that Ada and Iris are automatically registered in the singleton registry."""
+    assert agent_registry.is_registered("ada")
+    assert agent_registry.is_registered("iris")
+    assert not agent_registry.is_registered("atlas")
+
+
+def test_get_registered_agents():
+    """Verify retrieving agents by case-insensitive name."""
+    ada = agent_registry.get("ADA")
+    assert isinstance(ada, AdaAgent)
+    assert ada.name == "ada"
+    assert ada.role == "Business Analyst / Requirements Engineer"
+
+    iris = agent_registry.get("Iris")
+    assert isinstance(iris, IrisAgent)
+    assert iris.name == "iris"
+    assert iris.role == "Requirement Quality & Ambiguity Engineer"
+
+
+def test_get_unknown_agent_raises_exception():
+    """Verify that querying an unknown agent raises UnknownAgentException."""
+    with pytest.raises(UnknownAgentException) as exc_info:
+        agent_registry.get("quantum_architect")
+    assert "is not registered" in str(exc_info.value)
+
+
+def test_list_agents():
+    """Verify listing all active registered agents and their metadata."""
+    agents = agent_registry.list_agents()
+    assert len(agents) >= 2
+    names = [a["name"] for a in agents]
+    assert "ada" in names
+    assert "iris" in names
