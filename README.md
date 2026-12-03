@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # IntelliDevX — Multi-Agent AI Framework for SDLC Automation
 
 > **Current Status:** Phase 9 Complete — Full Integration, Hardening & Verification  
@@ -123,3 +124,6 @@ IntelliDevX Academic & Enterprise Research Prototype.
 - *QA Engine: Generates test-case specifications and deterministic validation rules. Deterministic QA/validation component, NOT an AI agent. Does not automatically execute tests against external applications.*
 - *Database Design Agent (Nova): Generates relational database schemas, entities, primary/foreign keys, relationships, constraints, indexes, ER modeling, and PostgreSQL-oriented DDL artifacts. The generated DDL is not automatically executed against PostgreSQL.*
 - *SRS export follows structured IEEE-830 formatting and does not claim formal third-party regulatory certification.*
+=======
+# INTELLIDEVX
+>>>>>>> 89185586bbba5e227a009962d337e409ba4c413f
